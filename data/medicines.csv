@@ -1,0 +1,235 @@
+medicine_id,medicine_name,composition,company,company_tier,price,pack_size,price_per_unit,dosage_form,category,use_case,is_prescription_required,availability,substitute_medicines
+1,Sunmol,Paracetamol 500mg,Sun Pharma,premium,45.08,60,0.75,Capsule,Analgesic/Antipyretic,"Fever, mild to moderate pain",False,High,Arismol|Pfiz-mol|Abbmol|Zyc-mol
+2,Arismol,Paracetamol 500mg,Aristo Pharma,budget,26.25,15,1.75,Capsule,Analgesic/Antipyretic,"Fever, mild to moderate pain",False,Medium,Sunmol|Pfiz-mol|Abbmol|Zyc-mol
+3,Pfiz-mol,Paracetamol 500mg,Pfizer India,premium,56.01,15,3.73,Capsule,Analgesic/Antipyretic,"Fever, mild to moderate pain",True,High,Sunmol|Arismol|Abbmol|Zyc-mol
+4,Abbmol,Paracetamol 500mg,Abbott India,premium,45.77,30,1.53,Capsule,Analgesic/Antipyretic,"Fever, mild to moderate pain",False,High,Sunmol|Arismol|Pfiz-mol|Zyc-mol
+5,Zyc-mol,Paracetamol 500mg,Zydus Cadila,mid,37.73,30,1.26,Capsule,Analgesic/Antipyretic,"Fever, mild to moderate pain",True,High,Sunmol|Arismol|Pfiz-mol|Abbmol
+6,Cadimox,Amoxicillin 500mg,Cadila Healthcare,mid,132.35,15,8.82,Capsule,Antibiotic,Bacterial infections,True,High,AlchemMOX|EldrMOX|RedtMOX|Cip--mox
+7,AlchemMOX,Amoxicillin 500mg,Alkem Labs,mid,125.11,10,12.51,Tablet,Antibiotic,Bacterial infections,False,High,Cadimox|EldrMOX|RedtMOX|Cip--mox
+8,EldrMOX,Amoxicillin 500mg,Elder Pharma,budget,94.04,20,4.7,Capsule,Antibiotic,Bacterial infections,True,High,Cadimox|AlchemMOX|RedtMOX|Cip--mox
+9,RedtMOX,Amoxicillin 500mg,Dr. Reddy's,premium,164.07,30,5.47,Capsule,Antibiotic,Bacterial infections,True,High,Cadimox|AlchemMOX|EldrMOX|Cip--mox
+10,Cip--mox,Amoxicillin 500mg,Cipla,premium,154.0,15,10.27,Capsule,Antibiotic,Bacterial infections,False,High,Cadimox|AlchemMOX|EldrMOX|RedtMOX
+11,Abtmox,Amoxicillin 500mg,Abbott India,premium,170.33,20,8.52,Tablet,Antibiotic,Bacterial infections,False,High,Cadimox|AlchemMOX|EldrMOX|RedtMOX
+12,Gsk-mox,Amoxicillin 500mg,GlaxoSmithKline,premium,194.93,10,19.49,Tablet,Antibiotic,Bacterial infections,True,High,Cadimox|AlchemMOX|EldrMOX|RedtMOX
+13,Glenbru,Ibuprofen 400mg,Glenmark,mid,75.36,20,3.77,Tablet,NSAID,"Pain, inflammation, fever",True,High,HtdBRU|AuroBRU|Mic-bru|Pfibru
+14,HtdBRU,Ibuprofen 400mg,Hetero Drugs,budget,51.85,60,0.86,Tablet,NSAID,"Pain, inflammation, fever",False,Medium,Glenbru|AuroBRU|Mic-bru|Pfibru
+15,AuroBRU,Ibuprofen 400mg,Aurobindo Pharma,budget,61.49,60,1.02,Tablet,NSAID,"Pain, inflammation, fever",False,High,Glenbru|HtdBRU|Mic-bru|Pfibru
+16,Mic-bru,Ibuprofen 400mg,Micro Labs,budget,48.99,10,4.9,Capsule,NSAID,"Pain, inflammation, fever",False,Medium,Glenbru|HtdBRU|AuroBRU|Pfibru
+17,Pfibru,Ibuprofen 400mg,Pfizer India,premium,97.69,10,9.77,Tablet,NSAID,"Pain, inflammation, fever",True,High,Glenbru|HtdBRU|AuroBRU|Mic-bru
+18,MedFORM,Metformin 500mg,Medley Pharma,budget,66.78,60,1.11,Tablet,Antidiabetic,Type 2 diabetes,True,High,Em-form|Zyc-form|Fdcform|Ipcaform
+19,Em-form,Metformin 500mg,Emcure Pharma,mid,81.85,20,4.09,Tablet,Antidiabetic,Type 2 diabetes,True,High,MedFORM|Zyc-form|Fdcform|Ipcaform
+20,Zyc-form,Metformin 500mg,Zydus Cadila,mid,97.53,10,9.75,Tablet,Antidiabetic,Type 2 diabetes,True,High,MedFORM|Em-form|Fdcform|Ipcaform
+21,Fdcform,Metformin 500mg,FDC Limited,budget,75.52,10,7.55,Tablet,Antidiabetic,Type 2 diabetes,True,High,MedFORM|Em-form|Zyc-form|Ipcaform
+22,Ipcaform,Metformin 500mg,IPCA Labs,budget,68.93,30,2.3,Tablet,Antidiabetic,Type 2 diabetes,False,Medium,MedFORM|Em-form|Zyc-form|Fdcform
+23,Wockvas,Atorvastatin 10mg,Wockhardt,mid,118.55,10,11.86,Tablet,Statin,High cholesterol,True,High,Alkvas|Lupicvas|Eld-vas|Medvas
+24,Alkvas,Atorvastatin 10mg,Alkem Labs,mid,122.25,10,12.22,Tablet,Statin,High cholesterol,True,High,Wockvas|Lupicvas|Eld-vas|Medvas
+25,Lupicvas,Atorvastatin 10mg,Lupin,premium,134.85,30,4.5,Capsule,Statin,High cholesterol,True,Medium,Wockvas|Alkvas|Eld-vas|Medvas
+26,Eld-vas,Atorvastatin 10mg,Elder Pharma,budget,81.39,30,2.71,Capsule,Statin,High cholesterol,False,High,Wockvas|Alkvas|Lupicvas|Medvas
+27,Medvas,Atorvastatin 10mg,Medley Pharma,budget,84.26,20,4.21,Capsule,Statin,High cholesterol,True,Medium,Wockvas|Alkvas|Lupicvas|Eld-vas
+28,Intvas,Atorvastatin 10mg,Intas Pharma,mid,104.31,20,5.22,Tablet,Statin,High cholesterol,True,High,Wockvas|Alkvas|Lupicvas|Eld-vas
+29,StrVAS,Atorvastatin 10mg,Strides Pharma,mid,96.55,10,9.65,Capsule,Statin,High cholesterol,True,High,Wockvas|Alkvas|Lupicvas|Eld-vas
+30,Cal-vas,Atorvastatin 10mg,Cadila Healthcare,mid,108.69,60,1.81,Tablet,Statin,High cholesterol,True,High,Wockvas|Alkvas|Lupicvas|Eld-vas
+31,Glenprz,Omeprazole 20mg,Glenmark,mid,51.22,20,2.56,Tablet,Proton Pump Inhibitor,"Acid reflux, ulcers",True,High,LupicPRZ|CadiPRZ|AbbPRZ|Eldr-prz
+32,LupicPRZ,Omeprazole 20mg,Lupin,premium,61.17,60,1.02,Tablet,Proton Pump Inhibitor,"Acid reflux, ulcers",True,Medium,Glenprz|CadiPRZ|AbbPRZ|Eldr-prz
+33,CadiPRZ,Omeprazole 20mg,Cadila Healthcare,mid,46.97,60,0.78,Capsule,Proton Pump Inhibitor,"Acid reflux, ulcers",True,Medium,Glenprz|LupicPRZ|AbbPRZ|Eldr-prz
+34,AbbPRZ,Omeprazole 20mg,Abbott India,premium,63.12,20,3.16,Capsule,Proton Pump Inhibitor,"Acid reflux, ulcers",False,High,Glenprz|LupicPRZ|CadiPRZ|Eldr-prz
+35,Eldr-prz,Omeprazole 20mg,Elder Pharma,budget,35.85,60,0.6,Tablet,Proton Pump Inhibitor,"Acid reflux, ulcers",True,High,Glenprz|LupicPRZ|CadiPRZ|AbbPRZ
+36,Htdprz,Omeprazole 20mg,Hetero Drugs,budget,37.04,10,3.7,Tablet,Proton Pump Inhibitor,"Acid reflux, ulcers",False,High,Glenprz|LupicPRZ|CadiPRZ|AbbPRZ
+37,Eldrlod,Amlodipine 5mg,Elder Pharma,budget,64.01,60,1.07,Tablet,Calcium Channel Blocker,"Hypertension, angina",True,High,Manlod|Alchemlod|FDCLOD|StrLOD
+38,Manlod,Amlodipine 5mg,Mankind Pharma,budget,62.42,15,4.16,Capsule,Calcium Channel Blocker,"Hypertension, angina",True,High,Eldrlod|Alchemlod|FDCLOD|StrLOD
+39,Alchemlod,Amlodipine 5mg,Alkem Labs,mid,74.32,15,4.95,Capsule,Calcium Channel Blocker,"Hypertension, angina",True,High,Eldrlod|Manlod|FDCLOD|StrLOD
+40,FDCLOD,Amlodipine 5mg,FDC Limited,budget,65.28,15,4.35,Tablet,Calcium Channel Blocker,"Hypertension, angina",False,High,Eldrlod|Manlod|Alchemlod|StrLOD
+41,StrLOD,Amlodipine 5mg,Strides Pharma,mid,75.82,60,1.26,Tablet,Calcium Channel Blocker,"Hypertension, angina",True,Medium,Eldrlod|Manlod|Alchemlod|FDCLOD
+42,Pfizlod,Amlodipine 5mg,Pfizer India,premium,107.78,30,3.59,Capsule,Calcium Channel Blocker,"Hypertension, angina",False,Medium,Eldrlod|Manlod|Alchemlod|FDCLOD
+43,TorrRIZ,Cetirizine 10mg,Torrent Pharma,mid,26.83,60,0.45,Tablet,Antihistamine,"Allergies, hay fever",True,High,Eldr-riz|Lupriz|Glenriz|Cip-RIZ
+44,Eldr-riz,Cetirizine 10mg,Elder Pharma,budget,19.79,15,1.32,Capsule,Antihistamine,"Allergies, hay fever",True,High,TorrRIZ|Lupriz|Glenriz|Cip-RIZ
+45,Lupriz,Cetirizine 10mg,Lupin,premium,29.56,60,0.49,Capsule,Antihistamine,"Allergies, hay fever",False,High,TorrRIZ|Eldr-riz|Glenriz|Cip-RIZ
+46,Glenriz,Cetirizine 10mg,Glenmark,mid,26.9,30,0.9,Tablet,Antihistamine,"Allergies, hay fever",False,High,TorrRIZ|Eldr-riz|Lupriz|Cip-RIZ
+47,Cip-RIZ,Cetirizine 10mg,Cipla,premium,28.55,30,0.95,Tablet,Antihistamine,"Allergies, hay fever",False,High,TorrRIZ|Eldr-riz|Lupriz|Glenriz
+48,IPCRIZ,Cetirizine 10mg,IPCA Labs,budget,21.68,10,2.17,Capsule,Antihistamine,"Allergies, hay fever",False,High,TorrRIZ|Eldr-riz|Lupriz|Glenriz
+49,Abtriz,Cetirizine 10mg,Abbott India,premium,34.51,20,1.73,Capsule,Antihistamine,"Allergies, hay fever",False,High,TorrRIZ|Eldr-riz|Lupriz|Glenriz
+50,EmcAZIT,Azithromycin 500mg,Emcure Pharma,mid,135.36,60,2.26,Capsule,Antibiotic,Respiratory infections,True,Medium,Cad-azit|AlchemAZIT|Wkhazit|Gln-azit
+51,Cad-azit,Azithromycin 500mg,Zydus Cadila,mid,134.26,20,6.71,Tablet,Antibiotic,Respiratory infections,True,High,EmcAZIT|AlchemAZIT|Wkhazit|Gln-azit
+52,AlchemAZIT,Azithromycin 500mg,Alkem Labs,mid,128.86,10,12.89,Capsule,Antibiotic,Respiratory infections,True,High,EmcAZIT|Cad-azit|Wkhazit|Gln-azit
+53,Wkhazit,Azithromycin 500mg,Wockhardt,mid,149.13,30,4.97,Tablet,Antibiotic,Respiratory infections,False,High,EmcAZIT|Cad-azit|AlchemAZIT|Gln-azit
+54,Gln-azit,Azithromycin 500mg,Glenmark,mid,128.84,30,4.29,Tablet,Antibiotic,Respiratory infections,True,High,EmcAZIT|Cad-azit|AlchemAZIT|Wkhazit
+55,Torr-azit,Azithromycin 500mg,Torrent Pharma,mid,138.96,15,9.26,Capsule,Antibiotic,Respiratory infections,True,Medium,EmcAZIT|Cad-azit|AlchemAZIT|Wkhazit
+56,CadiAZIT,Azithromycin 500mg,Cadila Healthcare,mid,135.84,10,13.58,Capsule,Antibiotic,Respiratory infections,False,High,EmcAZIT|Cad-azit|AlchemAZIT|Wkhazit
+57,Em-pan,Pantoprazole 40mg,Emcure Pharma,mid,123.33,15,8.22,Capsule,Proton Pump Inhibitor,"GERD, peptic ulcer",False,High,Aurpan|TorPAN|IPCPAN|AriPAN
+58,Aurpan,Pantoprazole 40mg,Aurobindo Pharma,budget,102.74,30,3.42,Capsule,Proton Pump Inhibitor,"GERD, peptic ulcer",False,High,Em-pan|TorPAN|IPCPAN|AriPAN
+59,TorPAN,Pantoprazole 40mg,Torrent Pharma,mid,144.48,60,2.41,Tablet,Proton Pump Inhibitor,"GERD, peptic ulcer",False,High,Em-pan|Aurpan|IPCPAN|AriPAN
+60,IPCPAN,Pantoprazole 40mg,IPCA Labs,budget,114.13,30,3.8,Capsule,Proton Pump Inhibitor,"GERD, peptic ulcer",True,High,Em-pan|Aurpan|TorPAN|AriPAN
+61,AriPAN,Pantoprazole 40mg,Aristo Pharma,budget,92.27,15,6.15,Capsule,Proton Pump Inhibitor,"GERD, peptic ulcer",True,High,Em-pan|Aurpan|TorPAN|IPCPAN
+62,Pfiz-pan,Pantoprazole 40mg,Pfizer India,premium,201.71,20,10.09,Capsule,Proton Pump Inhibitor,"GERD, peptic ulcer",True,High,Em-pan|Aurpan|TorPAN|IPCPAN
+63,Abb-pan,Pantoprazole 40mg,Abbott India,premium,198.29,15,13.22,Tablet,Proton Pump Inhibitor,"GERD, peptic ulcer",False,High,Em-pan|Aurpan|TorPAN|IPCPAN
+64,Htd-pan,Pantoprazole 40mg,Hetero Drugs,budget,100.44,10,10.04,Tablet,Proton Pump Inhibitor,"GERD, peptic ulcer",False,Medium,Em-pan|Aurpan|TorPAN|IPCPAN
+65,PfiSAR,Losartan 50mg,Pfizer India,premium,110.6,10,11.06,Tablet,ARB,"Hypertension, kidney protection",True,Medium,GlnSAR|Mansar|Alksar|Aur-sar
+66,GlnSAR,Losartan 50mg,Glenmark,mid,76.71,15,5.11,Tablet,ARB,"Hypertension, kidney protection",True,Medium,PfiSAR|Mansar|Alksar|Aur-sar
+67,Mansar,Losartan 50mg,Mankind Pharma,budget,57.75,30,1.93,Tablet,ARB,"Hypertension, kidney protection",False,High,PfiSAR|GlnSAR|Alksar|Aur-sar
+68,Alksar,Losartan 50mg,Alkem Labs,mid,68.89,20,3.44,Tablet,ARB,"Hypertension, kidney protection",True,High,PfiSAR|GlnSAR|Mansar|Aur-sar
+69,Aur-sar,Losartan 50mg,Aurobindo Pharma,budget,60.28,10,6.03,Capsule,ARB,"Hypertension, kidney protection",False,High,PfiSAR|GlnSAR|Mansar|Alksar
+70,Reddytol,Metoprolol 50mg,Dr. Reddy's,premium,98.15,30,3.27,Capsule,Beta Blocker,"Hypertension, heart failure",True,High,CadiTOL|EldrTOL|StrTOL|Abbtol
+71,CadiTOL,Metoprolol 50mg,Cadila Healthcare,mid,81.7,15,5.45,Capsule,Beta Blocker,"Hypertension, heart failure",False,High,Reddytol|EldrTOL|StrTOL|Abbtol
+72,EldrTOL,Metoprolol 50mg,Elder Pharma,budget,62.88,30,2.1,Capsule,Beta Blocker,"Hypertension, heart failure",False,Medium,Reddytol|CadiTOL|StrTOL|Abbtol
+73,StrTOL,Metoprolol 50mg,Strides Pharma,mid,67.83,10,6.78,Capsule,Beta Blocker,"Hypertension, heart failure",True,High,Reddytol|CadiTOL|EldrTOL|Abbtol
+74,Abbtol,Metoprolol 50mg,Abbott India,premium,107.34,60,1.79,Capsule,Beta Blocker,"Hypertension, heart failure",False,High,Reddytol|CadiTOL|EldrTOL|StrTOL
+75,Lupictol,Metoprolol 50mg,Lupin,premium,96.55,30,3.22,Tablet,Beta Blocker,"Hypertension, heart failure",False,Medium,Reddytol|CadiTOL|EldrTOL|StrTOL
+76,Pfizcip,Ciprofloxacin 500mg,Pfizer India,premium,161.36,15,10.76,Capsule,Antibiotic,"UTI, respiratory infections",False,High,Mancip|Mdl-cip|Htdcip|Eldrcip
+77,Mancip,Ciprofloxacin 500mg,Mankind Pharma,budget,95.5,30,3.18,Capsule,Antibiotic,"UTI, respiratory infections",False,High,Pfizcip|Mdl-cip|Htdcip|Eldrcip
+78,Mdl-cip,Ciprofloxacin 500mg,Medley Pharma,budget,82.7,20,4.13,Tablet,Antibiotic,"UTI, respiratory infections",True,Medium,Pfizcip|Mancip|Htdcip|Eldrcip
+79,Htdcip,Ciprofloxacin 500mg,Hetero Drugs,budget,78.2,20,3.91,Tablet,Antibiotic,"UTI, respiratory infections",True,Medium,Pfizcip|Mancip|Mdl-cip|Eldrcip
+80,Eldrcip,Ciprofloxacin 500mg,Elder Pharma,budget,85.3,30,2.84,Capsule,Antibiotic,"UTI, respiratory infections",True,Medium,Pfizcip|Mancip|Mdl-cip|Htdcip
+81,EmcCIP,Ciprofloxacin 500mg,Emcure Pharma,mid,107.5,20,5.38,Tablet,Antibiotic,"UTI, respiratory infections",False,High,Pfizcip|Mancip|Mdl-cip|Htdcip
+82,Solcip,Ciprofloxacin 500mg,Sun Pharma,premium,137.01,60,2.28,Tablet,Antibiotic,"UTI, respiratory infections",True,High,Pfizcip|Mancip|Mdl-cip|Htdcip
+83,StrdMONT,Montelukast 10mg,Strides Pharma,mid,160.27,15,10.68,Capsule,Leukotriene Antagonist,"Asthma, allergic rhinitis",True,Medium,Ipcmont|Lupicmont|Sunmont|Calmont
+84,Ipcmont,Montelukast 10mg,IPCA Labs,budget,150.81,10,15.08,Capsule,Leukotriene Antagonist,"Asthma, allergic rhinitis",True,High,StrdMONT|Lupicmont|Sunmont|Calmont
+85,Lupicmont,Montelukast 10mg,Lupin,premium,235.16,30,7.84,Capsule,Leukotriene Antagonist,"Asthma, allergic rhinitis",False,High,StrdMONT|Ipcmont|Sunmont|Calmont
+86,Sunmont,Montelukast 10mg,Sun Pharma,premium,242.32,60,4.04,Tablet,Leukotriene Antagonist,"Asthma, allergic rhinitis",True,Medium,StrdMONT|Ipcmont|Lupicmont|Calmont
+87,Calmont,Montelukast 10mg,Cadila Healthcare,mid,195.05,20,9.75,Tablet,Leukotriene Antagonist,"Asthma, allergic rhinitis",True,Medium,StrdMONT|Ipcmont|Lupicmont|Sunmont
+88,Gskmont,Montelukast 10mg,GlaxoSmithKline,premium,245.29,60,4.09,Tablet,Leukotriene Antagonist,"Asthma, allergic rhinitis",False,High,StrdMONT|Ipcmont|Lupicmont|Sunmont
+89,Gskvit,Vitamin D3 60000IU,GlaxoSmithKline,premium,283.61,30,9.45,Capsule,Vitamin,Vitamin D deficiency,False,High,Cip-vit|AbbVIT|Medvit|Fdc-vit
+90,Cip-vit,Vitamin D3 60000IU,Cipla,premium,213.69,60,3.56,Capsule,Vitamin,Vitamin D deficiency,False,High,Gskvit|AbbVIT|Medvit|Fdc-vit
+91,AbbVIT,Vitamin D3 60000IU,Abbott India,premium,239.54,10,23.95,Tablet,Vitamin,Vitamin D deficiency,False,High,Gskvit|Cip-vit|Medvit|Fdc-vit
+92,Medvit,Vitamin D3 60000IU,Medley Pharma,budget,139.45,15,9.3,Capsule,Vitamin,Vitamin D deficiency,False,Medium,Gskvit|Cip-vit|AbbVIT|Fdc-vit
+93,Fdc-vit,Vitamin D3 60000IU,FDC Limited,budget,147.13,60,2.45,Capsule,Vitamin,Vitamin D deficiency,True,High,Gskvit|Cip-vit|AbbVIT|Medvit
+94,AurVIT,Vitamin D3 60000IU,Aurobindo Pharma,budget,151.53,20,7.58,Capsule,Vitamin,Vitamin D deficiency,True,Medium,Gskvit|Cip-vit|AbbVIT|Medvit
+95,Reddyvit,Vitamin D3 60000IU,Dr. Reddy's,premium,218.99,20,10.95,Capsule,Vitamin,Vitamin D deficiency,False,High,Gskvit|Cip-vit|AbbVIT|Medvit
+96,EldrVIT,Vitamin D3 60000IU,Elder Pharma,budget,134.47,60,2.24,Tablet,Vitamin,Vitamin D deficiency,False,High,Gskvit|Cip-vit|AbbVIT|Medvit
+97,Lupicclop,Clopidogrel 75mg,Lupin,premium,100.98,20,5.05,Capsule,Antiplatelet,Heart attack prevention,True,Medium,Glnclop|MicroCLOP|SolCLOP|Emclop
+98,Glnclop,Clopidogrel 75mg,Glenmark,mid,84.23,10,8.42,Tablet,Antiplatelet,Heart attack prevention,True,High,Lupicclop|MicroCLOP|SolCLOP|Emclop
+99,MicroCLOP,Clopidogrel 75mg,Micro Labs,budget,63.27,20,3.16,Capsule,Antiplatelet,Heart attack prevention,False,High,Lupicclop|Glnclop|SolCLOP|Emclop
+100,SolCLOP,Clopidogrel 75mg,Sun Pharma,premium,103.44,30,3.45,Tablet,Antiplatelet,Heart attack prevention,False,Medium,Lupicclop|Glnclop|MicroCLOP|Emclop
+101,Emclop,Clopidogrel 75mg,Emcure Pharma,mid,83.32,60,1.39,Tablet,Antiplatelet,Heart attack prevention,True,High,Lupicclop|Glnclop|MicroCLOP|SolCLOP
+102,Auroclop,Clopidogrel 75mg,Aurobindo Pharma,budget,67.57,30,2.25,Capsule,Antiplatelet,Heart attack prevention,True,High,Lupicclop|Glnclop|MicroCLOP|SolCLOP
+103,Wock-clop,Clopidogrel 75mg,Wockhardt,mid,93.39,20,4.67,Capsule,Antiplatelet,Heart attack prevention,True,High,Lupicclop|Glnclop|MicroCLOP|SolCLOP
+104,Intgli,Glimepiride 2mg,Intas Pharma,mid,135.34,10,13.53,Capsule,Antidiabetic,Type 2 diabetes,True,Medium,Mangli|EmcGLI|Eldrgli|Gln-gli
+105,Mangli,Glimepiride 2mg,Mankind Pharma,budget,115.59,30,3.85,Tablet,Antidiabetic,Type 2 diabetes,True,High,Intgli|EmcGLI|Eldrgli|Gln-gli
+106,EmcGLI,Glimepiride 2mg,Emcure Pharma,mid,135.05,20,6.75,Capsule,Antidiabetic,Type 2 diabetes,True,High,Intgli|Mangli|Eldrgli|Gln-gli
+107,Eldrgli,Glimepiride 2mg,Elder Pharma,budget,107.02,60,1.78,Capsule,Antidiabetic,Type 2 diabetes,False,High,Intgli|Mangli|EmcGLI|Gln-gli
+108,Gln-gli,Glimepiride 2mg,Glenmark,mid,131.45,60,2.19,Capsule,Antidiabetic,Type 2 diabetes,True,High,Intgli|Mangli|EmcGLI|Eldrgli
+109,Aurgli,Glimepiride 2mg,Aurobindo Pharma,budget,124.37,30,4.15,Tablet,Antidiabetic,Type 2 diabetes,False,Medium,Intgli|Mangli|EmcGLI|Eldrgli
+110,ArisGLI,Glimepiride 2mg,Aristo Pharma,budget,106.59,20,5.33,Tablet,Antidiabetic,Type 2 diabetes,False,High,Intgli|Mangli|EmcGLI|Eldrgli
+111,Alkgli,Glimepiride 2mg,Alkem Labs,mid,138.0,20,6.9,Capsule,Antidiabetic,Type 2 diabetes,True,Medium,Intgli|Mangli|EmcGLI|Eldrgli
+112,Cadi-lev,Levothyroxine 50mcg,Cadila Healthcare,mid,79.6,30,2.65,Tablet,Thyroid Hormone,Hypothyroidism,False,High,FDCLEV|TorrLEV|Eldlev|Ari-lev
+113,FDCLEV,Levothyroxine 50mcg,FDC Limited,budget,56.13,10,5.61,Capsule,Thyroid Hormone,Hypothyroidism,False,High,Cadi-lev|TorrLEV|Eldlev|Ari-lev
+114,TorrLEV,Levothyroxine 50mcg,Torrent Pharma,mid,87.0,10,8.7,Capsule,Thyroid Hormone,Hypothyroidism,False,High,Cadi-lev|FDCLEV|Eldlev|Ari-lev
+115,Eldlev,Levothyroxine 50mcg,Elder Pharma,budget,60.59,60,1.01,Tablet,Thyroid Hormone,Hypothyroidism,False,High,Cadi-lev|FDCLEV|TorrLEV|Ari-lev
+116,Ari-lev,Levothyroxine 50mcg,Aristo Pharma,budget,53.43,15,3.56,Capsule,Thyroid Hormone,Hypothyroidism,True,Medium,Cadi-lev|FDCLEV|TorrLEV|Eldlev
+117,Redtlev,Levothyroxine 50mcg,Dr. Reddy's,premium,84.06,60,1.4,Tablet,Thyroid Hormone,Hypothyroidism,True,High,Cadi-lev|FDCLEV|TorrLEV|Eldlev
+118,GlnLEV,Levothyroxine 50mcg,Glenmark,mid,77.5,20,3.88,Tablet,Thyroid Hormone,Hypothyroidism,False,Medium,Cadi-lev|FDCLEV|TorrLEV|Eldlev
+119,AbtLEV,Levothyroxine 50mcg,Abbott India,premium,107.64,10,10.76,Capsule,Thyroid Hormone,Hypothyroidism,False,Medium,Cadi-lev|FDCLEV|TorrLEV|Eldlev
+120,Caddox,Doxycycline 100mg,Zydus Cadila,mid,108.48,30,3.62,Tablet,Antibiotic,"Acne, infections",False,High,EmDOX|Intdox|Micro-dox|Fdcdox
+121,EmDOX,Doxycycline 100mg,Emcure Pharma,mid,111.96,20,5.6,Capsule,Antibiotic,"Acne, infections",True,Medium,Caddox|Intdox|Micro-dox|Fdcdox
+122,Intdox,Doxycycline 100mg,Intas Pharma,mid,99.24,30,3.31,Capsule,Antibiotic,"Acne, infections",True,High,Caddox|EmDOX|Micro-dox|Fdcdox
+123,Micro-dox,Doxycycline 100mg,Micro Labs,budget,89.37,30,2.98,Capsule,Antibiotic,"Acne, infections",False,High,Caddox|EmDOX|Intdox|Fdcdox
+124,Fdcdox,Doxycycline 100mg,FDC Limited,budget,82.51,15,5.5,Tablet,Antibiotic,"Acne, infections",False,High,Caddox|EmDOX|Intdox|Micro-dox
+125,Pfidox,Doxycycline 100mg,Pfizer India,premium,153.11,10,15.31,Tablet,Antibiotic,"Acne, infections",False,High,Caddox|EmDOX|Intdox|Micro-dox
+126,Fdcsert,Sertraline 50mg,FDC Limited,budget,205.24,60,3.42,Capsule,SSRI Antidepressant,"Depression, anxiety",True,High,AriSERT|EldSERT|Emcsert|Wkh-sert
+127,AriSERT,Sertraline 50mg,Aristo Pharma,budget,164.32,20,8.22,Tablet,SSRI Antidepressant,"Depression, anxiety",False,High,Fdcsert|EldSERT|Emcsert|Wkh-sert
+128,EldSERT,Sertraline 50mg,Elder Pharma,budget,192.69,15,12.85,Tablet,SSRI Antidepressant,"Depression, anxiety",True,High,Fdcsert|AriSERT|Emcsert|Wkh-sert
+129,Emcsert,Sertraline 50mg,Emcure Pharma,mid,258.12,15,17.21,Tablet,SSRI Antidepressant,"Depression, anxiety",True,Medium,Fdcsert|AriSERT|EldSERT|Wkh-sert
+130,Wkh-sert,Sertraline 50mg,Wockhardt,mid,243.33,60,4.06,Tablet,SSRI Antidepressant,"Depression, anxiety",False,Medium,Fdcsert|AriSERT|EldSERT|Emcsert
+131,Calsert,Sertraline 50mg,Cadila Healthcare,mid,228.52,60,3.81,Tablet,SSRI Antidepressant,"Depression, anxiety",True,High,Fdcsert|AriSERT|EldSERT|Emcsert
+132,ZycSERT,Sertraline 50mg,Zydus Cadila,mid,239.01,15,15.93,Tablet,SSRI Antidepressant,"Depression, anxiety",True,High,Fdcsert|AriSERT|EldSERT|Emcsert
+133,Abtdic,Diclofenac 50mg,Abbott India,premium,37.78,10,3.78,Capsule,NSAID,"Pain, arthritis",False,High,Cadidic|KindDIC|Sundic|Tordic
+134,Cadidic,Diclofenac 50mg,Cadila Healthcare,mid,27.01,30,0.9,Capsule,NSAID,"Pain, arthritis",True,High,Abtdic|KindDIC|Sundic|Tordic
+135,KindDIC,Diclofenac 50mg,Mankind Pharma,budget,20.17,20,1.01,Tablet,NSAID,"Pain, arthritis",True,High,Abtdic|Cadidic|Sundic|Tordic
+136,Sundic,Diclofenac 50mg,Sun Pharma,premium,33.35,60,0.56,Capsule,NSAID,"Pain, arthritis",False,High,Abtdic|Cadidic|KindDIC|Tordic
+137,Tordic,Diclofenac 50mg,Torrent Pharma,mid,28.01,30,0.93,Capsule,NSAID,"Pain, arthritis",True,High,Abtdic|Cadidic|KindDIC|Sundic
+138,Pfidic,Diclofenac 50mg,Pfizer India,premium,38.64,60,0.64,Tablet,NSAID,"Pain, arthritis",False,High,Abtdic|Cadidic|KindDIC|Sundic
+139,Cipladic,Diclofenac 50mg,Cipla,premium,31.05,15,2.07,Capsule,NSAID,"Pain, arthritis",False,High,Abtdic|Cadidic|KindDIC|Sundic
+140,Kindran,Ranitidine 150mg,Mankind Pharma,budget,61.73,60,1.03,Capsule,H2 Blocker,"Acid reflux, ulcers",True,High,Wockran|Fdcran|PfizRAN|Intran
+141,Wockran,Ranitidine 150mg,Wockhardt,mid,82.48,20,4.12,Capsule,H2 Blocker,"Acid reflux, ulcers",True,High,Kindran|Fdcran|PfizRAN|Intran
+142,Fdcran,Ranitidine 150mg,FDC Limited,budget,57.11,60,0.95,Tablet,H2 Blocker,"Acid reflux, ulcers",True,Medium,Kindran|Wockran|PfizRAN|Intran
+143,PfizRAN,Ranitidine 150mg,Pfizer India,premium,103.51,30,3.45,Tablet,H2 Blocker,"Acid reflux, ulcers",False,High,Kindran|Wockran|Fdcran|Intran
+144,Intran,Ranitidine 150mg,Intas Pharma,mid,74.05,10,7.4,Tablet,H2 Blocker,"Acid reflux, ulcers",False,High,Kindran|Wockran|Fdcran|PfizRAN
+145,Solmetz,Metronidazole 400mg,Sun Pharma,premium,51.14,20,2.56,Tablet,Antibiotic/Antiprotozoal,Bacterial/protozoal infections,True,Medium,Tor-metz|Pfizmetz|Gskmetz|Kindmetz
+146,Tor-metz,Metronidazole 400mg,Torrent Pharma,mid,43.68,15,2.91,Tablet,Antibiotic/Antiprotozoal,Bacterial/protozoal infections,True,High,Solmetz|Pfizmetz|Gskmetz|Kindmetz
+147,Pfizmetz,Metronidazole 400mg,Pfizer India,premium,57.41,30,1.91,Capsule,Antibiotic/Antiprotozoal,Bacterial/protozoal infections,False,High,Solmetz|Tor-metz|Gskmetz|Kindmetz
+148,Gskmetz,Metronidazole 400mg,GlaxoSmithKline,premium,51.75,20,2.59,Tablet,Antibiotic/Antiprotozoal,Bacterial/protozoal infections,False,High,Solmetz|Tor-metz|Pfizmetz|Kindmetz
+149,Kindmetz,Metronidazole 400mg,Mankind Pharma,budget,28.7,10,2.87,Capsule,Antibiotic/Antiprotozoal,Bacterial/protozoal infections,False,High,Solmetz|Tor-metz|Pfizmetz|Gskmetz
+150,Inta-metz,Metronidazole 400mg,Intas Pharma,mid,36.11,15,2.41,Tablet,Antibiotic/Antiprotozoal,Bacterial/protozoal infections,True,Medium,Solmetz|Tor-metz|Pfizmetz|Gskmetz
+151,MdlMETZ,Metronidazole 400mg,Medley Pharma,budget,30.72,20,1.54,Tablet,Antibiotic/Antiprotozoal,Bacterial/protozoal infections,False,High,Solmetz|Tor-metz|Pfizmetz|Gskmetz
+152,LupASP,Aspirin 75mg,Lupin,premium,34.94,20,1.75,Tablet,Antiplatelet/NSAID,"Heart attack prevention, pain",False,Medium,Sunasp|Ipcasp|Wockasp|TorASP
+153,Sunasp,Aspirin 75mg,Sun Pharma,premium,39.84,60,0.66,Capsule,Antiplatelet/NSAID,"Heart attack prevention, pain",True,High,LupASP|Ipcasp|Wockasp|TorASP
+154,Ipcasp,Aspirin 75mg,IPCA Labs,budget,24.17,10,2.42,Capsule,Antiplatelet/NSAID,"Heart attack prevention, pain",True,High,LupASP|Sunasp|Wockasp|TorASP
+155,Wockasp,Aspirin 75mg,Wockhardt,mid,34.23,20,1.71,Tablet,Antiplatelet/NSAID,"Heart attack prevention, pain",False,Medium,LupASP|Sunasp|Ipcasp|TorASP
+156,TorASP,Aspirin 75mg,Torrent Pharma,mid,34.43,10,3.44,Tablet,Antiplatelet/NSAID,"Heart attack prevention, pain",True,High,LupASP|Sunasp|Ipcasp|Wockasp
+157,Zycasp,Aspirin 75mg,Zydus Cadila,mid,34.13,20,1.71,Tablet,Antiplatelet/NSAID,"Heart attack prevention, pain",True,High,LupASP|Sunasp|Ipcasp|Wockasp
+158,Glnasp,Aspirin 75mg,Glenmark,mid,30.27,15,2.02,Tablet,Antiplatelet/NSAID,"Heart attack prevention, pain",True,High,LupASP|Sunasp|Ipcasp|Wockasp
+159,MdlFOL,Folic Acid 5mg,Medley Pharma,budget,16.4,20,0.82,Tablet,Vitamin B,"Pregnancy, anemia",True,High,Strfol|Ipcfol|AurFOL|Calfol
+160,Strfol,Folic Acid 5mg,Strides Pharma,mid,18.76,20,0.94,Tablet,Vitamin B,"Pregnancy, anemia",False,High,MdlFOL|Ipcfol|AurFOL|Calfol
+161,Ipcfol,Folic Acid 5mg,IPCA Labs,budget,17.86,60,0.3,Tablet,Vitamin B,"Pregnancy, anemia",False,Medium,MdlFOL|Strfol|AurFOL|Calfol
+162,AurFOL,Folic Acid 5mg,Aurobindo Pharma,budget,18.41,20,0.92,Tablet,Vitamin B,"Pregnancy, anemia",True,High,MdlFOL|Strfol|Ipcfol|Calfol
+163,Calfol,Folic Acid 5mg,Cadila Healthcare,mid,23.66,10,2.37,Capsule,Vitamin B,"Pregnancy, anemia",True,Medium,MdlFOL|Strfol|Ipcfol|AurFOL
+164,Arifol,Folic Acid 5mg,Aristo Pharma,budget,15.06,10,1.51,Capsule,Vitamin B,"Pregnancy, anemia",False,Medium,MdlFOL|Strfol|Ipcfol|AurFOL
+165,Intagab,Pregabalin 75mg,Intas Pharma,mid,321.41,15,21.43,Tablet,Anticonvulsant,"Nerve pain, epilepsy",False,High,Glaxgab|GlnGAB|Wkh-gab|Kindgab
+166,Glaxgab,Pregabalin 75mg,GlaxoSmithKline,premium,490.78,20,24.54,Tablet,Anticonvulsant,"Nerve pain, epilepsy",False,High,Intagab|GlnGAB|Wkh-gab|Kindgab
+167,GlnGAB,Pregabalin 75mg,Glenmark,mid,324.38,10,32.44,Tablet,Anticonvulsant,"Nerve pain, epilepsy",True,High,Intagab|Glaxgab|Wkh-gab|Kindgab
+168,Wkh-gab,Pregabalin 75mg,Wockhardt,mid,329.66,30,10.99,Tablet,Anticonvulsant,"Nerve pain, epilepsy",True,High,Intagab|Glaxgab|GlnGAB|Kindgab
+169,Kindgab,Pregabalin 75mg,Mankind Pharma,budget,270.42,20,13.52,Tablet,Anticonvulsant,"Nerve pain, epilepsy",True,High,Intagab|Glaxgab|GlnGAB|Wkh-gab
+170,HetGAB,Pregabalin 75mg,Hetero Drugs,budget,226.98,60,3.78,Capsule,Anticonvulsant,"Nerve pain, epilepsy",True,Medium,Intagab|Glaxgab|GlnGAB|Wkh-gab
+171,Cip-gab,Pregabalin 75mg,Cipla,premium,428.64,15,28.58,Tablet,Anticonvulsant,"Nerve pain, epilepsy",False,High,Intagab|Glaxgab|GlnGAB|Wkh-gab
+172,Intagaba,Gabapentin 300mg,Intas Pharma,mid,217.62,60,3.63,Tablet,Anticonvulsant,"Nerve pain, seizures",False,High,FDCGABA|Abtgaba|Aurgaba|Htd-gaba
+173,FDCGABA,Gabapentin 300mg,FDC Limited,budget,162.47,15,10.83,Tablet,Anticonvulsant,"Nerve pain, seizures",False,High,Intagaba|Abtgaba|Aurgaba|Htd-gaba
+174,Abtgaba,Gabapentin 300mg,Abbott India,premium,305.42,15,20.36,Capsule,Anticonvulsant,"Nerve pain, seizures",True,High,Intagaba|FDCGABA|Aurgaba|Htd-gaba
+175,Aurgaba,Gabapentin 300mg,Aurobindo Pharma,budget,171.52,10,17.15,Capsule,Anticonvulsant,"Nerve pain, seizures",True,High,Intagaba|FDCGABA|Abtgaba|Htd-gaba
+176,Htd-gaba,Gabapentin 300mg,Hetero Drugs,budget,151.93,10,15.19,Tablet,Anticonvulsant,"Nerve pain, seizures",False,High,Intagaba|FDCGABA|Abtgaba|Aurgaba
+177,Gsk-gaba,Gabapentin 300mg,GlaxoSmithKline,premium,314.38,20,15.72,Tablet,Anticonvulsant,"Nerve pain, seizures",True,High,Intagaba|FDCGABA|Abtgaba|Aurgaba
+178,Arigaba,Gabapentin 300mg,Aristo Pharma,budget,155.9,30,5.2,Tablet,Anticonvulsant,"Nerve pain, seizures",False,High,Intagaba|FDCGABA|Abtgaba|Aurgaba
+179,EldrGABA,Gabapentin 300mg,Elder Pharma,budget,151.68,60,2.53,Tablet,Anticonvulsant,"Nerve pain, seizures",True,High,Intagaba|FDCGABA|Abtgaba|Aurgaba
+180,ZydTAM,Tamsulosin 0.4mg,Zydus Cadila,mid,219.59,15,14.64,Tablet,Alpha Blocker,"BPH, kidney stones",False,Medium,Emctam|Hettam|Mictam|Wocktam
+181,Emctam,Tamsulosin 0.4mg,Emcure Pharma,mid,210.5,60,3.51,Tablet,Alpha Blocker,"BPH, kidney stones",False,High,ZydTAM|Hettam|Mictam|Wocktam
+182,Hettam,Tamsulosin 0.4mg,Hetero Drugs,budget,159.15,60,2.65,Tablet,Alpha Blocker,"BPH, kidney stones",False,High,ZydTAM|Emctam|Mictam|Wocktam
+183,Mictam,Tamsulosin 0.4mg,Micro Labs,budget,165.5,10,16.55,Capsule,Alpha Blocker,"BPH, kidney stones",False,High,ZydTAM|Emctam|Hettam|Wocktam
+184,Wocktam,Tamsulosin 0.4mg,Wockhardt,mid,237.66,20,11.88,Capsule,Alpha Blocker,"BPH, kidney stones",True,High,ZydTAM|Emctam|Hettam|Mictam
+185,Lup-tam,Tamsulosin 0.4mg,Lupin,premium,266.47,60,4.44,Capsule,Alpha Blocker,"BPH, kidney stones",True,High,ZydTAM|Emctam|Hettam|Mictam
+186,Emcrabe,Rabeprazole 20mg,Emcure Pharma,mid,146.24,15,9.75,Tablet,Proton Pump Inhibitor,"GERD, H. pylori",False,High,ManRABE|Strrabe|Torrabe|AurRABE
+187,ManRABE,Rabeprazole 20mg,Mankind Pharma,budget,124.88,10,12.49,Capsule,Proton Pump Inhibitor,"GERD, H. pylori",False,High,Emcrabe|Strrabe|Torrabe|AurRABE
+188,Strrabe,Rabeprazole 20mg,Strides Pharma,mid,136.6,30,4.55,Tablet,Proton Pump Inhibitor,"GERD, H. pylori",False,High,Emcrabe|ManRABE|Torrabe|AurRABE
+189,Torrabe,Rabeprazole 20mg,Torrent Pharma,mid,179.67,20,8.98,Capsule,Proton Pump Inhibitor,"GERD, H. pylori",True,High,Emcrabe|ManRABE|Strrabe|AurRABE
+190,AurRABE,Rabeprazole 20mg,Aurobindo Pharma,budget,124.79,10,12.48,Tablet,Proton Pump Inhibitor,"GERD, H. pylori",False,High,Emcrabe|ManRABE|Strrabe|Torrabe
+191,Ipcarabe,Rabeprazole 20mg,IPCA Labs,budget,115.09,10,11.51,Capsule,Proton Pump Inhibitor,"GERD, H. pylori",False,High,Emcrabe|ManRABE|Strrabe|Torrabe
+192,Fdcrabe,Rabeprazole 20mg,FDC Limited,budget,126.23,60,2.1,Tablet,Proton Pump Inhibitor,"GERD, H. pylori",False,High,Emcrabe|ManRABE|Strrabe|Torrabe
+193,Cip-ROSU,Rosuvastatin 10mg,Cipla,premium,239.63,30,7.99,Capsule,Statin,High cholesterol,False,High,Arisrosu|Introsu|Het-rosu|Wock-rosu
+194,Arisrosu,Rosuvastatin 10mg,Aristo Pharma,budget,121.69,60,2.03,Capsule,Statin,High cholesterol,False,High,Cip-ROSU|Introsu|Het-rosu|Wock-rosu
+195,Introsu,Rosuvastatin 10mg,Intas Pharma,mid,166.92,20,8.35,Tablet,Statin,High cholesterol,True,Medium,Cip-ROSU|Arisrosu|Het-rosu|Wock-rosu
+196,Het-rosu,Rosuvastatin 10mg,Hetero Drugs,budget,132.86,30,4.43,Tablet,Statin,High cholesterol,False,High,Cip-ROSU|Arisrosu|Introsu|Wock-rosu
+197,Wock-rosu,Rosuvastatin 10mg,Wockhardt,mid,181.75,30,6.06,Capsule,Statin,High cholesterol,False,Medium,Cip-ROSU|Arisrosu|Introsu|Het-rosu
+198,PfiROSU,Rosuvastatin 10mg,Pfizer India,premium,249.53,10,24.95,Tablet,Statin,High cholesterol,False,Medium,Cip-ROSU|Arisrosu|Introsu|Het-rosu
+199,Mdlrosu,Rosuvastatin 10mg,Medley Pharma,budget,146.6,30,4.89,Capsule,Statin,High cholesterol,False,High,Cip-ROSU|Arisrosu|Introsu|Het-rosu
+200,Red-rosu,Rosuvastatin 10mg,Dr. Reddy's,premium,216.75,60,3.61,Capsule,Statin,High cholesterol,True,Medium,Cip-ROSU|Arisrosu|Introsu|Het-rosu
+201,Micmol6,Paracetamol 650mg,Micro Labs,budget,15.43,10,1.54,Capsule,Analgesic/Antipyretic,"Fever, moderate pain",True,Medium,Abbmol6|LupMOL6|Alchemmol6|Zycmol6
+202,Abbmol6,Paracetamol 650mg,Abbott India,premium,28.15,15,1.88,Tablet,Analgesic/Antipyretic,"Fever, moderate pain",True,Medium,Micmol6|LupMOL6|Alchemmol6|Zycmol6
+203,LupMOL6,Paracetamol 650mg,Lupin,premium,23.34,20,1.17,Capsule,Analgesic/Antipyretic,"Fever, moderate pain",True,High,Micmol6|Abbmol6|Alchemmol6|Zycmol6
+204,Alchemmol6,Paracetamol 650mg,Alkem Labs,mid,22.19,60,0.37,Tablet,Analgesic/Antipyretic,"Fever, moderate pain",False,Medium,Micmol6|Abbmol6|LupMOL6|Zycmol6
+205,Zycmol6,Paracetamol 650mg,Zydus Cadila,mid,21.03,60,0.35,Capsule,Analgesic/Antipyretic,"Fever, moderate pain",True,Medium,Micmol6|Abbmol6|LupMOL6|Alchemmol6
+206,Arimol6,Paracetamol 650mg,Aristo Pharma,budget,15.84,60,0.26,Tablet,Analgesic/Antipyretic,"Fever, moderate pain",True,High,Micmol6|Abbmol6|LupMOL6|Alchemmol6
+207,IPCMOL6,Paracetamol 650mg,IPCA Labs,budget,15.47,60,0.26,Tablet,Analgesic/Antipyretic,"Fever, moderate pain",True,High,Micmol6|Abbmol6|LupMOL6|Alchemmol6
+208,StrdCLAV,Amoxicillin 250mg + Clavulanate 125mg,Strides Pharma,mid,289.1,15,19.27,Tablet,Antibiotic,Resistant bacterial infections,False,High,Alchem-clav|CalCLAV|Wkhclav|Het-clav
+209,Alchem-clav,Amoxicillin 250mg + Clavulanate 125mg,Alkem Labs,mid,351.18,20,17.56,Tablet,Antibiotic,Resistant bacterial infections,False,High,StrdCLAV|CalCLAV|Wkhclav|Het-clav
+210,CalCLAV,Amoxicillin 250mg + Clavulanate 125mg,Cadila Healthcare,mid,318.56,20,15.93,Tablet,Antibiotic,Resistant bacterial infections,False,High,StrdCLAV|Alchem-clav|Wkhclav|Het-clav
+211,Wkhclav,Amoxicillin 250mg + Clavulanate 125mg,Wockhardt,mid,321.59,15,21.44,Tablet,Antibiotic,Resistant bacterial infections,False,High,StrdCLAV|Alchem-clav|CalCLAV|Het-clav
+212,Het-clav,Amoxicillin 250mg + Clavulanate 125mg,Hetero Drugs,budget,234.24,60,3.9,Tablet,Antibiotic,Resistant bacterial infections,False,High,StrdCLAV|Alchem-clav|CalCLAV|Wkhclav
+213,Cefclav,Amoxicillin 250mg + Clavulanate 125mg,Sun Pharma,premium,432.85,15,28.86,Capsule,Antibiotic,Resistant bacterial infections,False,High,StrdCLAV|Alchem-clav|CalCLAV|Wkhclav
+214,Ipcaclav,Amoxicillin 250mg + Clavulanate 125mg,IPCA Labs,budget,260.98,20,13.05,Tablet,Antibiotic,Resistant bacterial infections,False,High,StrdCLAV|Alchem-clav|CalCLAV|Wkhclav
+215,AlchemFORM1,Metformin 1000mg,Alkem Labs,mid,105.16,10,10.52,Tablet,Antidiabetic,Type 2 diabetes,False,High,Cadiform1|Inta-form1|Cip-FORM1|FDCFORM1
+216,Cadiform1,Metformin 1000mg,Cadila Healthcare,mid,103.96,10,10.4,Capsule,Antidiabetic,Type 2 diabetes,False,High,AlchemFORM1|Inta-form1|Cip-FORM1|FDCFORM1
+217,Inta-form1,Metformin 1000mg,Intas Pharma,mid,106.81,15,7.12,Capsule,Antidiabetic,Type 2 diabetes,False,High,AlchemFORM1|Cadiform1|Cip-FORM1|FDCFORM1
+218,Cip-FORM1,Metformin 1000mg,Cipla,premium,136.59,60,2.28,Tablet,Antidiabetic,Type 2 diabetes,True,High,AlchemFORM1|Cadiform1|Inta-form1|FDCFORM1
+219,FDCFORM1,Metformin 1000mg,FDC Limited,budget,76.2,60,1.27,Tablet,Antidiabetic,Type 2 diabetes,True,High,AlchemFORM1|Cadiform1|Inta-form1|Cip-FORM1
+220,Gskform1,Metformin 1000mg,GlaxoSmithKline,premium,146.99,30,4.9,Tablet,Antidiabetic,Type 2 diabetes,True,High,AlchemFORM1|Cadiform1|Inta-form1|Cip-FORM1
+221,TorrVAS2,Atorvastatin 20mg,Torrent Pharma,mid,207.59,60,3.46,Capsule,Statin,High cholesterol,True,Medium,Glnvas2|HtdVAS2|Gskvas2|Calvas2
+222,Glnvas2,Atorvastatin 20mg,Glenmark,mid,193.11,10,19.31,Tablet,Statin,High cholesterol,True,High,TorrVAS2|HtdVAS2|Gskvas2|Calvas2
+223,HtdVAS2,Atorvastatin 20mg,Hetero Drugs,budget,134.69,30,4.49,Tablet,Statin,High cholesterol,False,Medium,TorrVAS2|Glnvas2|Gskvas2|Calvas2
+224,Gskvas2,Atorvastatin 20mg,GlaxoSmithKline,premium,269.06,30,8.97,Capsule,Statin,High cholesterol,True,Medium,TorrVAS2|Glnvas2|HtdVAS2|Calvas2
+225,Calvas2,Atorvastatin 20mg,Cadila Healthcare,mid,185.26,60,3.09,Capsule,Statin,High cholesterol,False,High,TorrVAS2|Glnvas2|HtdVAS2|Gskvas2
+226,KindVAS2,Atorvastatin 20mg,Mankind Pharma,budget,158.28,20,7.91,Capsule,Statin,High cholesterol,False,High,TorrVAS2|Glnvas2|HtdVAS2|Gskvas2
+227,Microvas2,Atorvastatin 20mg,Micro Labs,budget,144.81,20,7.24,Tablet,Statin,High cholesterol,True,High,TorrVAS2|Glnvas2|HtdVAS2|Gskvas2
+228,AbtLOD1,Amlodipine 10mg,Abbott India,premium,119.0,30,3.97,Capsule,Calcium Channel Blocker,Hypertension,False,Medium,Gsklod1|AriLOD1|AlkLOD1|IPCLOD1
+229,Gsklod1,Amlodipine 10mg,GlaxoSmithKline,premium,131.25,10,13.12,Tablet,Calcium Channel Blocker,Hypertension,True,High,AbtLOD1|AriLOD1|AlkLOD1|IPCLOD1
+230,AriLOD1,Amlodipine 10mg,Aristo Pharma,budget,62.0,60,1.03,Tablet,Calcium Channel Blocker,Hypertension,True,High,AbtLOD1|Gsklod1|AlkLOD1|IPCLOD1
+231,AlkLOD1,Amlodipine 10mg,Alkem Labs,mid,88.97,30,2.97,Capsule,Calcium Channel Blocker,Hypertension,True,Medium,AbtLOD1|Gsklod1|AriLOD1|IPCLOD1
+232,IPCLOD1,Amlodipine 10mg,IPCA Labs,budget,78.6,10,7.86,Tablet,Calcium Channel Blocker,Hypertension,False,High,AbtLOD1|Gsklod1|AriLOD1|AlkLOD1
+233,ManLOD1,Amlodipine 10mg,Mankind Pharma,budget,72.37,30,2.41,Capsule,Calcium Channel Blocker,Hypertension,False,High,AbtLOD1|Gsklod1|AriLOD1|AlkLOD1
+234,StrdLOD1,Amlodipine 10mg,Strides Pharma,mid,88.56,10,8.86,Tablet,Calcium Channel Blocker,Hypertension,True,High,AbtLOD1|Gsklod1|AriLOD1|AlkLOD1

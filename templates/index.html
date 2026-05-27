@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedSave — Smart Medicine Alternatives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════
+   TOKENS & RESET
+═══════════════════════════════════════════════════════ */
+:root {
+  --bg:         #0a0f1e;
+  --bg-card:    #0f1629;
+  --bg-elevated:#151e38;
+  --border:     rgba(99,179,237,0.12);
+  --border-glow:rgba(99,179,237,0.35);
+  --accent:     #38bdf8;
+  --accent-2:   #818cf8;
+  --green:      #34d399;
+  --red:        #fb7185;
+  --amber:      #fbbf24;
+  --text-1:     #e2e8f0;
+  --text-2:     #94a3b8;
+  --text-3:     #4a5568;
+  --radius:     14px;
+  --radius-sm:  8px;
+  --shadow:     0 8px 32px rgba(0,0,0,0.5);
+  --glow:       0 0 40px rgba(56,189,248,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--bg);
+  color: var(--text-1);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════
+   BACKGROUND GRID + GLOW
+═══════════════════════════════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(99,179,237,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,179,237,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.top-glow {
+  position: fixed; top: -200px; left: 50%;
+  transform: translateX(-50%);
+  width: 800px; height: 400px;
+  background: radial-gradient(ellipse, rgba(56,189,248,0.12) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ═══════════════════════════════════════════════════════
+   LAYOUT WRAPPER
+═══════════════════════════════════════════════════════ */
+.wrapper {
+  position: relative; z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   HEADER / NAV
+═══════════════════════════════════════════════════════ */
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 0 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 64px;
+}
+
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 1.4rem; font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.logo-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: 0 0 20px rgba(56,189,248,0.4);
+}
+
+.logo span { color: var(--accent); }
+
+.nav-pills {
+  display: flex; gap: 8px;
+}
+.nav-pill {
+  padding: 7px 16px;
+  border-radius: 100px;
+  font-size: 0.8rem; font-weight: 500;
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  font-family: 'Sora', sans-serif;
+  text-decoration: none;
+}
+.nav-pill:hover, .nav-pill.active {
+  color: var(--accent);
+  border-color: var(--border-glow);
+  background: rgba(56,189,248,0.06);
+}
+
+/* ═══════════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════════ */
+.hero { text-align: center; margin-bottom: 56px; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border-radius: 100px;
+  background: rgba(56,189,248,0.08);
+  border: 1px solid rgba(56,189,248,0.2);
+  font-size: 0.75rem; font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 24px;
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+
+.hero-badge .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent);
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #e2e8f0 30%, #94a3b8 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: 1.05rem; color: var(--text-2);
+  max-width: 520px; margin: 0 auto 40px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ═══════════════════════════════════════════════════════
+   STATS BAR
+═══════════════════════════════════════════════════════ */
+.stats-bar {
+  display: flex; justify-content: center; gap: 40px;
+  margin-bottom: 56px;
+  padding: 24px 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.stat-item { text-align: center; }
+.stat-value {
+  font-size: 1.8rem; font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+.stat-label {
+  font-size: 0.72rem; color: var(--text-2);
+  text-transform: uppercase; letter-spacing: 0.8px;
+  margin-top: 3px;
+}
+.stat-divider {
+  width: 1px; background: var(--border);
+  align-self: stretch;
+}
+
+/* ═══════════════════════════════════════════════════════
+   SEARCH BOX
+═══════════════════════════════════════════════════════ */
+.search-section { margin-bottom: 48px; }
+
+.search-label {
+  display: block;
+  font-size: 0.8rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.8px;
+  color: var(--text-2);
+  margin-bottom: 12px;
+}
+
+.search-wrapper {
+  position: relative;
+  max-width: 720px; margin: 0 auto;
+}
+
+.search-input-row {
+  display: flex; gap: 12px; align-items: center;
+}
+
+.search-box {
+  position: relative; flex: 1;
+}
+
+.search-icon {
+  position: absolute; left: 18px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-3); font-size: 1.1rem;
+  pointer-events: none;
+  transition: color 0.2s;
+}
+
+input#search-input {
+  width: 100%;
+  padding: 18px 20px 18px 52px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-1);
+  font-family: 'Sora', sans-serif;
+  font-size: 1rem; font-weight: 400;
+  outline: none;
+  transition: all 0.2s;
+}
+
+input#search-input::placeholder { color: var(--text-3); }
+input#search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(56,189,248,0.12), var(--glow);
+}
+input#search-input:focus + .search-icon,
+input#search-input:focus ~ .search-icon { color: var(--accent); }
+
+.search-btn {
+  padding: 18px 32px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border: none; border-radius: var(--radius);
+  color: #0a0f1e;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.95rem; font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  display: flex; align-items: center; gap: 8px;
+}
+.search-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(56,189,248,0.35);
+}
+.search-btn:active { transform: translateY(0); }
+.search-btn:disabled {
+  opacity: 0.6; cursor: not-allowed; transform: none;
+}
+
+/* Autocomplete dropdown */
+.autocomplete {
+  position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  z-index: 100;
+  overflow: hidden;
+  display: none;
+}
+.autocomplete.show { display: block; }
+.autocomplete-item {
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text-1);
+  transition: background 0.15s;
+  display: flex; align-items: center; gap: 10px;
+}
+.autocomplete-item:hover, .autocomplete-item.active {
+  background: rgba(56,189,248,0.08);
+  color: var(--accent);
+}
+.autocomplete-item::before {
+  content: '💊';
+  font-size: 0.85rem;
+}
+
+/* ═══════════════════════════════════════════════════════
+   EXAMPLE CHIPS
+═══════════════════════════════════════════════════════ */
+.example-row {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: center;
+  margin-top: 16px;
+}
+.example-chip {
+  padding: 5px 14px;
+  border-radius: 100px;
+  background: rgba(129,140,248,0.07);
+  border: 1px solid rgba(129,140,248,0.2);
+  font-size: 0.78rem; color: var(--accent-2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.example-chip:hover {
+  background: rgba(129,140,248,0.15);
+  border-color: rgba(129,140,248,0.4);
+}
+
+/* ═══════════════════════════════════════════════════════
+   LOADING SPINNER
+═══════════════════════════════════════════════════════ */
+.loading-state {
+  display: none;
+  text-align: center;
+  padding: 60px 0;
+}
+.loading-state.show { display: block; }
+
+.spinner {
+  width: 44px; height: 44px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { color: var(--text-2); font-size: 0.9rem; }
+
+/* ═══════════════════════════════════════════════════════
+   ERROR STATE
+═══════════════════════════════════════════════════════ */
+.error-state {
+  display: none;
+  background: rgba(251,113,133,0.06);
+  border: 1px solid rgba(251,113,133,0.2);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+.error-state.show { display: flex; gap: 16px; align-items: flex-start; }
+.error-icon { font-size: 1.4rem; }
+.error-title { font-weight: 600; color: var(--red); margin-bottom: 4px; }
+.error-msg { font-size: 0.875rem; color: var(--text-2); }
+.suggestions-list { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.suggest-chip {
+  padding: 4px 12px; border-radius: 100px;
+  background: rgba(56,189,248,0.08);
+  border: 1px solid rgba(56,189,248,0.2);
+  font-size: 0.8rem; color: var(--accent);
+  cursor: pointer; transition: all 0.2s;
+}
+.suggest-chip:hover { background: rgba(56,189,248,0.15); }
+
+/* ═══════════════════════════════════════════════════════
+   RESULTS SECTION
+═══════════════════════════════════════════════════════ */
+#results { display: none; }
+#results.show { display: block; }
+
+/* ── Query Medicine Card ─────────────────────────────── */
+.query-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.query-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, var(--accent), var(--accent-2));
+}
+
+.query-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 16px;
+  flex-wrap: wrap;
+}
+.query-title-area { }
+.query-badge {
+  font-size: 0.7rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.8px;
+  color: var(--accent); background: rgba(56,189,248,0.1);
+  border: 1px solid rgba(56,189,248,0.2);
+  padding: 3px 10px; border-radius: 100px;
+  margin-bottom: 8px; display: inline-block;
+}
+.query-name {
+  font-size: 1.5rem; font-weight: 700;
+  letter-spacing: -0.5px; margin-bottom: 4px;
+}
+.query-company {
+  font-size: 0.875rem; color: var(--text-2);
+}
+
+.query-price-area {
+  text-align: right;
+}
+.price-label { font-size: 0.72rem; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.5px; }
+.price-value {
+  font-size: 2rem; font-weight: 800;
+  color: var(--text-1);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: -1px;
+}
+.price-unit { font-size: 0.8rem; color: var(--text-2); }
+
+.query-meta {
+  display: flex; flex-wrap: wrap; gap: 20px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.meta-item { }
+.meta-key { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-3); margin-bottom: 3px; }
+.meta-val { font-size: 0.875rem; color: var(--text-2); font-weight: 500; }
+
+/* ── Savings Banner ────────────────────────────────────── */
+.savings-banner {
+  background: linear-gradient(135deg, rgba(52,211,153,0.08), rgba(52,211,153,0.03));
+  border: 1px solid rgba(52,211,153,0.2);
+  border-radius: var(--radius);
+  padding: 20px 28px;
+  margin-bottom: 32px;
+  display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 16px;
+}
+.savings-banner-left {
+  display: flex; align-items: center; gap: 14px;
+}
+.savings-icon { font-size: 2rem; }
+.savings-headline { font-size: 1.05rem; font-weight: 700; color: var(--green); }
+.savings-sub { font-size: 0.83rem; color: var(--text-2); margin-top: 2px; }
+.savings-amount {
+  font-size: 2.2rem; font-weight: 800;
+  color: var(--green);
+  font-family: 'JetBrains Mono', monospace;
+}
+.savings-amount span { font-size: 0.9rem; font-weight: 500; font-family: 'Sora', sans-serif; }
+
+/* ── Results Grid ────────────────────────────────────── */
+.results-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+}
+.results-title {
+  font-size: 1.1rem; font-weight: 700;
+  display: flex; align-items: center; gap: 10px;
+}
+.count-badge {
+  padding: 3px 10px; border-radius: 100px;
+  background: rgba(56,189,248,0.1);
+  border: 1px solid rgba(56,189,248,0.2);
+  font-size: 0.75rem; color: var(--accent); font-weight: 600;
+}
+
+.sort-select {
+  padding: 8px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.8rem;
+  outline: none; cursor: pointer;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+/* ── Alternative Medicine Card ─────────────────────────── */
+.alt-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  animation: card-in 0.4s ease both;
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.alt-card:hover {
+  border-color: var(--border-glow);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  transform: translateY(-2px);
+}
+.alt-card.is-cheapest {
+  border-color: rgba(52,211,153,0.3);
+}
+.alt-card.is-cheapest::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--green), transparent);
+}
+
+.cheapest-tag {
+  position: absolute; top: 14px; right: 14px;
+  padding: 3px 10px; border-radius: 100px;
+  background: rgba(52,211,153,0.1);
+  border: 1px solid rgba(52,211,153,0.25);
+  font-size: 0.68rem; font-weight: 700;
+  color: var(--green); text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+.card-rank {
+  font-size: 0.7rem; font-family: 'JetBrains Mono', monospace;
+  color: var(--text-3); margin-bottom: 10px;
+}
+
+.card-name {
+  font-size: 1.1rem; font-weight: 700;
+  letter-spacing: -0.3px; margin-bottom: 4px;
+  padding-right: 70px;
+}
+
+.card-company {
+  font-size: 0.8rem; color: var(--text-2); margin-bottom: 16px;
+}
+.company-tier-badge {
+  display: inline-block;
+  padding: 2px 8px; border-radius: 100px;
+  font-size: 0.68rem; font-weight: 600;
+  margin-left: 6px;
+  text-transform: capitalize;
+}
+.tier-premium { background: rgba(251,191,36,0.1); color: var(--amber); }
+.tier-mid     { background: rgba(129,140,248,0.1); color: var(--accent-2); }
+.tier-budget  { background: rgba(52,211,153,0.1);  color: var(--green); }
+
+.card-price-row {
+  display: flex; align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.card-price {
+  font-size: 1.6rem; font-weight: 800;
+  color: var(--text-1);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: -0.5px;
+}
+.card-pack { font-size: 0.75rem; color: var(--text-3); margin-top: 2px; }
+
+.savings-chip {
+  padding: 5px 12px; border-radius: var(--radius-sm);
+  font-size: 0.8rem; font-weight: 700;
+  display: flex; align-items: center; gap: 4px;
+}
+.savings-positive {
+  background: rgba(52,211,153,0.1);
+  color: var(--green);
+  border: 1px solid rgba(52,211,153,0.2);
+}
+.savings-negative {
+  background: rgba(251,113,133,0.07);
+  color: var(--red);
+  border: 1px solid rgba(251,113,133,0.15);
+}
+
+.card-progress {
+  background: var(--bg-elevated);
+  border-radius: 100px;
+  height: 4px; overflow: hidden;
+  margin-bottom: 14px;
+}
+.card-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--accent));
+  border-radius: 100px;
+  transition: width 0.6s ease;
+}
+
+.card-footer {
+  display: flex; justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.avail-dot {
+  display: inline-block;
+  width: 7px; height: 7px; border-radius: 50%;
+  margin-right: 5px;
+}
+.avail-high   { background: var(--green); }
+.avail-medium { background: var(--amber); }
+.avail-low    { background: var(--red); }
+
+.avail-label { font-size: 0.78rem; color: var(--text-2); }
+
+.sim-score {
+  font-size: 0.78rem; color: var(--text-3);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ═══════════════════════════════════════════════════════
+   COMPOSITION MATCH BANNER
+═══════════════════════════════════════════════════════ */
+.comp-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 20px;
+  margin-bottom: 28px;
+  display: flex; align-items: center; gap: 12px;
+  font-size: 0.875rem;
+}
+.comp-icon { font-size: 1.1rem; }
+.comp-text { color: var(--text-2); }
+.comp-text strong { color: var(--accent-2); font-weight: 600; }
+
+/* ═══════════════════════════════════════════════════════
+   PRICE COMPARISON TABLE
+═══════════════════════════════════════════════════════ */
+.compare-section { margin-top: 48px; }
+.compare-title {
+  font-size: 1.1rem; font-weight: 700; margin-bottom: 16px;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 0.875rem;
+}
+.price-table th {
+  padding: 12px 18px;
+  background: var(--bg-elevated);
+  color: var(--text-3);
+  font-weight: 600; text-transform: uppercase;
+  font-size: 0.68rem; letter-spacing: 0.6px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.price-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+}
+.price-table tr:last-child td { border-bottom: none; }
+.price-table tr:hover td { background: rgba(56,189,248,0.03); }
+.price-table .td-name { font-weight: 600; color: var(--text-1); }
+.price-table .td-price {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600; color: var(--text-1);
+}
+.price-table .td-savings { color: var(--green); font-weight: 700; }
+.price-table .td-negative { color: var(--red); font-weight: 600; }
+.price-table tr.is-query td { background: rgba(56,189,248,0.04); }
+.price-table tr.is-query .td-name::after {
+  content: " (your search)";
+  font-size: 0.7rem; color: var(--accent); font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════════════════
+   FEATURE PILLS (bottom)
+═══════════════════════════════════════════════════════ */
+.features-row {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  justify-content: center;
+  margin-top: 72px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.feature-pill {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 0.8rem; color: var(--text-2);
+}
+.feature-pill span { font-size: 1rem; }
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .stats-bar { gap: 20px; padding: 18px; flex-wrap: wrap; }
+  .stat-divider { display: none; }
+  nav { margin-bottom: 40px; }
+  .nav-pills { display: none; }
+  .search-input-row { flex-direction: column; }
+  .search-btn { width: 100%; justify-content: center; }
+  .query-header { flex-direction: column; }
+  .query-price-area { text-align: left; }
+  .results-grid { grid-template-columns: 1fr; }
+  .savings-banner { flex-direction: column; }
+  .price-table { display: none; }
+}
+
+/* ═══════════════════════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="top-glow"></div>
+
+<div class="wrapper">
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">
+      <div class="logo-icon">⚕</div>
+      Med<span>Save</span>
+    </div>
+    <div class="nav-pills">
+      <a class="nav-pill active" href="#">Search</a>
+      <a class="nav-pill" href="#" id="nav-browse">Browse</a>
+      <a class="nav-pill" href="https://github.com/your-org/medicine-recommendation-system" target="_blank">GitHub ↗</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      ML-Powered · Real-time · 234+ Medicines
+    </div>
+    <h1>Find <em>Affordable</em><br>Medicine Alternatives</h1>
+    <p class="hero-sub">
+      Same salt composition, different company — save up to 60% on your
+      prescription costs without compromising effectiveness.
+    </p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar" id="stats-bar">
+    <div class="stat-item">
+      <div class="stat-value" id="stat-medicines">—</div>
+      <div class="stat-label">Medicines</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-value" id="stat-compositions">—</div>
+      <div class="stat-label">Compositions</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-value" id="stat-companies">—</div>
+      <div class="stat-label">Companies</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-value" id="stat-categories">—</div>
+      <div class="stat-label">Categories</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-value" id="stat-avg">—</div>
+      <div class="stat-label">Avg. Price (₹)</div>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-section">
+    <label class="search-label" for="search-input">🔍 Search by medicine or brand name</label>
+    <div class="search-wrapper">
+      <div class="search-input-row">
+        <div class="search-box">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="e.g. Sunmol, Arismol, Cipla..."
+            autocomplete="off"
+          >
+          <span class="search-icon">⌕</span>
+          <div class="autocomplete" id="autocomplete"></div>
+        </div>
+        <button class="search-btn" id="search-btn" onclick="doSearch()">
+          <span>Find Alternatives</span>
+          <span>→</span>
+        </button>
+      </div>
+      <div class="example-row">
+        <span style="font-size:0.75rem;color:var(--text-3);margin-right:4px;">Try:</span>
+        <div class="example-chip" onclick="fillAndSearch('Sunmol')">Sunmol</div>
+        <div class="example-chip" onclick="fillAndSearch('Cipprz')">Cipprz</div>
+        <div class="example-chip" onclick="fillAndSearch('Abbmox')">Abbmox</div>
+        <div class="example-chip" onclick="fillAndSearch('Lupcip')">Lupcip</div>
+        <div class="example-chip" onclick="fillAndSearch('Pfilod')">Pfilod</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ERROR STATE -->
+  <div class="error-state" id="error-state">
+    <div class="error-icon">⚠️</div>
+    <div>
+      <div class="error-title" id="error-title">Medicine not found</div>
+      <div class="error-msg" id="error-msg"></div>
+      <div class="suggestions-list" id="suggestions-list"></div>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading-state" id="loading-state">
+    <div class="spinner"></div>
+    <div class="loading-text">Searching for alternatives…</div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results">
+
+    <!-- Query medicine card -->
+    <div class="query-card" id="query-card"></div>
+
+    <!-- Savings banner -->
+    <div class="savings-banner" id="savings-banner">
+      <div class="savings-banner-left">
+        <div class="savings-icon">💰</div>
+        <div>
+          <div class="savings-headline" id="savings-headline"></div>
+          <div class="savings-sub" id="savings-sub"></div>
+        </div>
+      </div>
+      <div class="savings-amount" id="savings-amount"></div>
+    </div>
+
+    <!-- Composition label -->
+    <div class="comp-banner">
+      <div class="comp-icon">🔬</div>
+      <div class="comp-text">
+        All alternatives below contain exactly:
+        <strong id="comp-text-value"></strong> — same effectiveness, different brand.
+      </div>
+    </div>
+
+    <!-- Alternatives grid -->
+    <div class="results-header">
+      <div class="results-title">
+        Affordable Alternatives
+        <span class="count-badge" id="alt-count"></span>
+      </div>
+      <select class="sort-select" id="sort-select" onchange="sortCards()">
+        <option value="price">Sort: Lowest Price</option>
+        <option value="savings">Sort: Highest Savings</option>
+        <option value="company">Sort: Company Name</option>
+      </select>
+    </div>
+
+    <div class="results-grid" id="results-grid"></div>
+
+    <!-- Price comparison table -->
+    <div class="compare-section">
+      <div class="compare-title">📊 Full Price Comparison</div>
+      <table class="price-table" id="price-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Brand Name</th>
+            <th>Company</th>
+            <th>Pack</th>
+            <th>Price (₹)</th>
+            <th>Per Unit (₹)</th>
+            <th>You Save</th>
+          </tr>
+        </thead>
+        <tbody id="price-tbody"></tbody>
+      </table>
+    </div>
+
+  </div><!-- /results -->
+
+  <!-- FEATURES -->
+  <div class="features-row">
+    <div class="feature-pill"><span>🧬</span> Composition Matching</div>
+    <div class="feature-pill"><span>🤖</span> TF-IDF + Cosine Similarity</div>
+    <div class="feature-pill"><span>💊</span> 234+ Medicines</div>
+    <div class="feature-pill"><span>🏭</span> 25 Companies</div>
+    <div class="feature-pill"><span>📱</span> Mobile Friendly</div>
+    <div class="feature-pill"><span>🐳</span> Docker Ready</div>
+  </div>
+
+</div><!-- /wrapper -->
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════════ */
+let currentData = null;
+let debounceTimer = null;
+
+/* ═══════════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded', () => {
+  loadStats();
+  document.getElementById('search-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doSearch();
+    if (e.key === 'ArrowDown') moveAutocomplete(1);
+    if (e.key === 'ArrowUp')   moveAutocomplete(-1);
+    if (e.key === 'Escape')    closeAutocomplete();
+  });
+  document.getElementById('search-input').addEventListener('input', onInput);
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.search-box')) closeAutocomplete();
+  });
+});
+
+/* ═══════════════════════════════════════════════════════
+   STATS
+═══════════════════════════════════════════════════════ */
+async function loadStats() {
+  try {
+    const res = await fetch('/api/stats');
+    const d = await res.json();
+    animateCounter('stat-medicines',     d.total_medicines);
+    animateCounter('stat-compositions',  d.total_compositions);
+    animateCounter('stat-companies',     d.total_companies);
+    animateCounter('stat-categories',    d.categories);
+    document.getElementById('stat-avg').textContent = '₹' + d.avg_price;
+  } catch(e) {}
+}
+
+function animateCounter(id, target) {
+  const el = document.getElementById(id);
+  let cur = 0;
+  const step = Math.ceil(target / 40);
+  const iv = setInterval(() => {
+    cur = Math.min(cur + step, target);
+    el.textContent = cur;
+    if (cur >= target) clearInterval(iv);
+  }, 30);
+}
+
+/* ═══════════════════════════════════════════════════════
+   AUTOCOMPLETE
+═══════════════════════════════════════════════════════ */
+async function onInput() {
+  clearTimeout(debounceTimer);
+  const q = document.getElementById('search-input').value.trim();
+  if (q.length < 2) { closeAutocomplete(); return; }
+  debounceTimer = setTimeout(async () => {
+    try {
+      const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+      const items = await res.json();
+      renderAutocomplete(items);
+    } catch(e) {}
+  }, 180);
+}
+
+function renderAutocomplete(items) {
+  const ac = document.getElementById('autocomplete');
+  if (!items.length) { ac.classList.remove('show'); return; }
+  ac.innerHTML = items.map((name, i) =>
+    `<div class="autocomplete-item" onclick="fillAndSearch('${name}')">${name}</div>`
+  ).join('');
+  ac.classList.add('show');
+}
+
+function closeAutocomplete() {
+  document.getElementById('autocomplete').classList.remove('show');
+}
+
+let acActive = -1;
+function moveAutocomplete(dir) {
+  const items = document.querySelectorAll('.autocomplete-item');
+  if (!items.length) return;
+  items.forEach(i => i.classList.remove('active'));
+  acActive = Math.max(-1, Math.min(items.length - 1, acActive + dir));
+  if (acActive >= 0) {
+    items[acActive].classList.add('active');
+    document.getElementById('search-input').value = items[acActive].textContent;
+  }
+}
+
+function fillAndSearch(name) {
+  document.getElementById('search-input').value = name;
+  closeAutocomplete();
+  doSearch();
+}
+
+/* ═══════════════════════════════════════════════════════
+   SEARCH
+═══════════════════════════════════════════════════════ */
+async function doSearch() {
+  const q = document.getElementById('search-input').value.trim();
+  if (!q) return;
+  closeAutocomplete();
+  setState('loading');
+
+  try {
+    const res = await fetch(`/api/recommend?medicine=${encodeURIComponent(q)}`);
+    const data = await res.json();
+    currentData = data;
+
+    if (data.status === 'not_found') {
+      showError('Medicine not found', data.message, data.suggestions || []);
+      return;
+    }
+    if (data.status === 'no_alternatives') {
+      showError('No alternatives found', data.message, []);
+      return;
+    }
+
+    setState('results');
+    renderResults(data);
+  } catch(e) {
+    showError('Request failed', 'Could not connect to the server. Make sure the Flask backend is running.', []);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   RENDER RESULTS
+═══════════════════════════════════════════════════════ */
+function renderResults(data) {
+  const q = data.query_medicine;
+
+  // ── Query card
+  document.getElementById('query-card').innerHTML = `
+    <div class="query-badge">Your Medicine</div>
+    <div class="query-header">
+      <div class="query-title-area">
+        <div class="query-name">${q.medicine_name}</div>
+        <div class="query-company">${q.company}
+          <span class="company-tier-badge tier-${q.company_tier}">${q.company_tier}</span>
+        </div>
+      </div>
+      <div class="query-price-area">
+        <div class="price-label">Pack Price</div>
+        <div class="price-value">₹${q.price}</div>
+        <div class="price-unit">₹${q.price_per_unit}/unit · Pack of ${q.pack_size}</div>
+      </div>
+    </div>
+    <div class="query-meta">
+      <div class="meta-item"><div class="meta-key">Composition</div><div class="meta-val">${q.composition}</div></div>
+      <div class="meta-item"><div class="meta-key">Category</div><div class="meta-val">${q.category}</div></div>
+      <div class="meta-item"><div class="meta-key">Use</div><div class="meta-val">${q.use_case}</div></div>
+      <div class="meta-item"><div class="meta-key">Form</div><div class="meta-val">${q.dosage_form}</div></div>
+      <div class="meta-item"><div class="meta-key">Rx Required</div><div class="meta-val">${q.is_prescription_required ? '✓ Yes' : '✗ No'}</div></div>
+    </div>
+  `;
+
+  // ── Savings banner
+  const maxSave = data.max_savings > 0 ? data.max_savings : 0;
+  const maxPct  = data.max_savings_pct > 0 ? data.max_savings_pct : 0;
+  if (maxSave > 0) {
+    document.getElementById('savings-headline').textContent = `Save up to ${maxPct.toFixed(1)}% on this medicine!`;
+    document.getElementById('savings-sub').textContent = `${data.total_alternatives} alternatives available with the same ${q.composition}`;
+    document.getElementById('savings-amount').innerHTML = `₹${maxSave.toFixed(2)}<span> max savings</span>`;
+    document.getElementById('savings-banner').style.display = '';
+  } else {
+    document.getElementById('savings-banner').style.display = 'none';
+  }
+
+  // ── Composition label
+  document.getElementById('comp-text-value').textContent = data.composition;
+  document.getElementById('alt-count').textContent = `${data.total_alternatives} found`;
+
+  // ── Cards
+  renderCards(data.recommendations);
+
+  // ── Table
+  renderTable(data.query_medicine, data.recommendations);
+}
+
+function renderCards(recs) {
+  const maxPrice = Math.max(...recs.map(r => r.price));
+  document.getElementById('results-grid').innerHTML = recs.map((r, i) => {
+    const barW = Math.max(10, 100 - (r.price / maxPrice * 85));
+    const savingsSign = r.savings_total >= 0;
+    return `
+    <div class="alt-card ${r.is_cheapest ? 'is-cheapest' : ''}" style="animation-delay:${i * 0.06}s">
+      ${r.is_cheapest ? '<div class="cheapest-tag">🏆 Cheapest</div>' : ''}
+      <div class="card-rank"># ${String(i+1).padStart(2,'0')}</div>
+      <div class="card-name">${r.medicine_name}</div>
+      <div class="card-company">${r.company}
+        <span class="company-tier-badge tier-${r.company_tier}">${r.company_tier}</span>
+      </div>
+      <div class="card-price-row">
+        <div>
+          <div class="card-price">₹${r.price}</div>
+          <div class="card-pack">Pack of ${r.pack_size} · ₹${r.price_per_unit}/unit</div>
+        </div>
+        <div class="savings-chip ${savingsSign ? 'savings-positive' : 'savings-negative'}">
+          ${savingsSign ? '↓' : '↑'} ₹${Math.abs(r.savings_total).toFixed(2)}
+          ${savingsSign ? `(${r.savings_pct}% off)` : 'costlier'}
+        </div>
+      </div>
+      <div class="card-progress">
+        <div class="card-progress-bar" style="width:${barW}%"></div>
+      </div>
+      <div class="card-footer">
+        <div>
+          <span class="avail-dot avail-${r.availability.toLowerCase()}"></span>
+          <span class="avail-label">${r.availability} availability</span>
+        </div>
+        <div class="sim-score">${r.similarity_score}% match</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderTable(query, recs) {
+  const all = [{ ...query, savings_total: 0, savings_pct: 0, _isQuery: true }, ...recs];
+  document.getElementById('price-tbody').innerHTML = all.map((r, i) => `
+    <tr class="${r._isQuery ? 'is-query' : ''}">
+      <td>${r._isQuery ? '—' : i}</td>
+      <td class="td-name">${r.medicine_name}</td>
+      <td>${r.company}</td>
+      <td>${r.pack_size}</td>
+      <td class="td-price">₹${r.price}</td>
+      <td class="td-price">₹${r.price_per_unit}</td>
+      <td class="${r._isQuery ? '' : (r.savings_total >= 0 ? 'td-savings' : 'td-negative')}">
+        ${r._isQuery ? '—' : (r.savings_total >= 0 ? `Save ₹${r.savings_total.toFixed(2)}` : `+₹${Math.abs(r.savings_total).toFixed(2)}`)}
+      </td>
+    </tr>
+  `).join('');
+}
+
+/* ═══════════════════════════════════════════════════════
+   SORT
+═══════════════════════════════════════════════════════ */
+function sortCards() {
+  if (!currentData) return;
+  const sort = document.getElementById('sort-select').value;
+  let recs = [...currentData.recommendations];
+  if (sort === 'price')   recs.sort((a, b) => a.price - b.price);
+  if (sort === 'savings') recs.sort((a, b) => b.savings_total - a.savings_total);
+  if (sort === 'company') recs.sort((a, b) => a.company.localeCompare(b.company));
+  renderCards(recs);
+}
+
+/* ═══════════════════════════════════════════════════════
+   UI STATE HELPERS
+═══════════════════════════════════════════════════════ */
+function setState(state) {
+  document.getElementById('loading-state').classList.toggle('show', state === 'loading');
+  document.getElementById('results').classList.toggle('show', state === 'results');
+  document.getElementById('error-state').classList.toggle('show', state === 'error');
+  document.getElementById('search-btn').disabled = state === 'loading';
+}
+
+function showError(title, msg, suggestions) {
+  setState('error');
+  document.getElementById('error-title').textContent = title;
+  document.getElementById('error-msg').textContent = msg;
+  const sl = document.getElementById('suggestions-list');
+  sl.innerHTML = suggestions.map(s =>
+    `<div class="suggest-chip" onclick="fillAndSearch('${s}')">${s}</div>`
+  ).join('');
+}
+</script>
+</body>
+</html>
